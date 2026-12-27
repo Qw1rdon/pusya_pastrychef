@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Кулинарные изделия – Продукты 24{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" href={% static 'css/header.css' %}>
+    <link rel="stylesheet" href={% static 'css/item.css' %}>
+{% endblock %}
+
+{% block content %}
+    <div class="container" id="good">
+        <div class="row justify-content-center">
+            <div class="col-5 col-img">
+                <img src={% static 'img/cake.jpg' %} alt={{ good.title }} id="item-img">
+            </div>
+            <div class="col-7 col-info">
+                <p id="good-title">Торт</p>
+                {% if good.food_type == 'greenery' %}
+                <p id="good-price">100 ₽ за 100 г</p>
+                {% else %}
+                <p id="good-price">500 ₽ за кг</p>
+                {% endif %}
+                <p id="good-description"></p>
+                <p id="good-category">Категория: выпечка</p>
+                {% if good.food_type == 'greenery' %}
+                <p id="good-quantity">Осталось: 10000 г</p>
+                {% else %}
+                <p id="good-quantity">Осталось: 20 кг</p>
+                {% endif %}
+                <p id="good-expirydate">Срок годности: до 2 недель при правильном хранении</p>
+                {% comment %} <a id="good-buy" href="{% url 'cart_add' good.id %}" class="btn btn-success">Купить</a> {% endcomment %}
+
+                <div class="d-flex align-items-center mb-3" id="quantity-control">
+                    <button type="button" class="btn btn-outline-secondary" id="qty-minus">−</button>
+
+                    <input type="number"
+                        id="qty-input"
+                        class="form-control mx-2 text-center"
+                        value="1"
+                        min="1"
+                        style="width: 80px;">
+
+                    <button type="button" class="btn btn-outline-secondary" id="qty-plus">+</button>
+                </div>
+
+                <a id="good-buy"
+                {% comment %} href="{% url 'cart_add' good.id %}?qty=1" {% endcomment %}
+                class="btn btn-success">
+                Купить
+                </a>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block js %}
+    <script src={% static 'js/good.js' %}></script>
+{% endblock %}
